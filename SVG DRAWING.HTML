@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Drawing Tool</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+    margin: 0;
+  }
+  .container {
+    width: 90%;
+    max-width: 800px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+  }
+  h2 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 1.5rem;
+  }
+  svg {
+    width: 100%;
+    height: 400px;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+    background-color: #fefefe;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>SVG Drawing Tool</h2>
+  <svg id="drawingCanvas"></svg>
+</div>
+
+<script>
+  const svg = document.getElementById('drawingCanvas');
+  let drawing = false;
+  let currentLine;
+
+  svg.addEventListener('mousedown', (e) => {
+    drawing = true;
+    const { offsetX, offsetY } = e;
+    currentLine = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    currentLine.setAttribute("points", `${offsetX},${offsetY}`);
+    currentLine.setAttribute("stroke", "#007bff"); // blue stroke
+    currentLine.setAttribute("stroke-width", "3");
+    currentLine.setAttribute("stroke-linecap", "round");
+    currentLine.setAttribute("stroke-linejoin", "round");
+    currentLine.setAttribute("fill", "none");
+    svg.appendChild(currentLine);
+  });
+
+  svg.addEventListener('mousemove', (e) => {
+    if (!drawing) return;
+    const { offsetX, offsetY } = e;
+    const points = currentLine.getAttribute("points");
+    currentLine.setAttribute("points", points + ` ${offsetX},${offsetY}`);
+  });
+
+  svg.addEventListener('mouseup', () => drawing = false);
+  svg.addEventListener('mouseleave', () => drawing = false);
+</script>
+
+</body>
+</html>
